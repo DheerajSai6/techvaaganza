@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechVaaganza - An AWS-Based Technical Event at Vaagdevi College of Engineering">
+    <meta name="theme-color" content="#FF9900">
+    <title>TechVaaganza | AWS Technical Event</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ISOLATED STYLES FOR VISUAL DIARY CAROUSEL */
+        #visual-diary-carousel-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            padding: 100px 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Animated Background Effects */
+        #visual-diary-carousel-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 140, 0, 0.1) 0%, transparent 70%);
+            animation: vdc-rotate 20s linear infinite;
+        }
+
+        @keyframes vdc-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Grid Pattern */
+        #visual-diary-carousel-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, rgba(255, 140, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(rgba(255, 140, 0, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .vdc-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .vdc-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .vdc-label {
+            color: #ff8c00;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .vdc-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(255, 140, 0, 0.4);
+        }
+
+        .vdc-subtitle {
+            color: #aaa;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Navigation Tabs */
+        .vdc-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .vdc-nav-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .vdc-nav-btn:hover {
+            background: rgba(255, 140, 0, 0.1);
+            border-color: rgba(255, 140, 0, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.2);
+        }
+
+        .vdc-nav-btn.active {
+            background: rgba(255, 140, 0, 0.2);
+            border-color: #ff8c00;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.4);
+        }
+
+        .vdc-nav-btn.view-more {
+            background: rgba(255, 140, 0, 0.15);
+            border-color: #ff8c00;
+        }
+
+        /* Carousel Container */
+        .vdc-carousel-wrapper {
+            position: relative;
+            height: 500px;
+            perspective: 2000px;
+            margin-bottom: 50px;
+        }
+
+        .vdc-carousel-track {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Image Cards */
+        .vdc-card {
+            position: absolute;
+            width: 450px;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid rgba(255, 140, 0, 0.2);
+        }
+
+        .vdc-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .vdc-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Card Positions - 3D Stack Effect */
+        .vdc-card[data-position="0"] {
+            z-index: 5;
+            transform: translateX(0) scale(1.1) rotateY(0deg);
+            opacity: 1;
+            filter: brightness(1.2);
+            box-shadow: 0 30px 80px rgba(255, 140, 0, 0.4);
+            border-color: #ff8c00;
+        }
+
+        .vdc-card[data-position="-1"] {
+            z-index: 4;
+            transform: translateX(-350px) scale(0.9) rotateY(25deg);
+            opacity: 0.7;
+            filter: brightness(0.7);
+        }
+
+        .vdc-card[data-position="-2"] {
+            z-index: 3;
+            transform: translateX(-600px) scale(0.75) rotateY(35deg);
+            opacity: 0.5;
+            filter: brightness(0.5);
+        }
+
+        .vdc-card[data-position="1"] {
+            z-index: 4;
+            transform: translateX(350px) scale(0.9) rotateY(-25deg);
+            opacity: 0.7;
+            filter: brightness(0.7);
+        }
+
+        .vdc-card[data-position="2"] {
+            z-index: 3;
+            transform: translateX(600px) scale(0.75) rotateY(-35deg);
+            opacity: 0.5;
+            filter: brightness(0.5);
+        }
+
+        .vdc-card[data-position="hidden"] {
+            z-index: 1;
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Navigation Arrows */
+        .vdc-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 140, 0, 0.2);
+            border: 2px solid rgba(255, 140, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .vdc-arrow:hover {
+            background: rgba(255, 140, 0, 0.4);
+            border-color: #ff8c00;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .vdc-arrow-left {
+            left: 10%;
+        }
+
+        .vdc-arrow-right {
+            right: 10%;
+        }
+
+        .vdc-arrow::before {
+            content: '';
+            width: 15px;
+            height: 15px;
+            border-top: 3px solid #ff8c00;
+            border-right: 3px solid #ff8c00;
+        }
+
+        .vdc-arrow-left::before {
+            transform: rotate(-135deg);
+            margin-left: 5px;
+        }
+
+        .vdc-arrow-right::before {
+            transform: rotate(45deg);
+            margin-right: 5px;
+        }
+
+        /* Indicators */
+        .vdc-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .vdc-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 140, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .vdc-indicator.active {
+            background: #ff8c00;
+            box-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
+            transform: scale(1.3);
+        }
+
+        .vdc-indicator:hover {
+            background: rgba(255, 140, 0, 0.6);
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .vdc-card {
+                width: 350px;
+                height: 280px;
+            }
+            .vdc-card[data-position="-1"],
+            .vdc-card[data-position="1"] {
+                transform: translateX(-250px) scale(0.85) rotateY(20deg);
+            }
+            .vdc-card[data-position="1"] {
+                transform: translateX(250px) scale(0.85) rotateY(-20deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            #visual-diary-carousel-section {
+                padding: 60px 0;
+            }
+            
+            .vdc-title {
+                font-size: 2rem;
+            }
+            
+            .vdc-subtitle {
+                font-size: 0.9rem;
+                padding: 0 20px;
+            }
+            
+            .vdc-nav {
+                padding: 0 10px;
+                gap: 8px;
+            }
+            
+            .vdc-nav-btn {
+                padding: 8px 18px;
+                font-size: 0.8rem;
+            }
+            
+            .vdc-carousel-wrapper {
+                height: 350px;
+                overflow: hidden;
+            }
+            
+            .vdc-card {
+                width: 300px;
+                height: 240px;
+            }
+            
+            /* Mobile: Show side cards with proper 3D effect */
+            .vdc-card[data-position="0"] {
+                z-index: 5;
+                transform: translateX(0) scale(1) rotateY(0deg);
+            }
+            
+            .vdc-card[data-position="-1"] {
+                z-index: 4;
+                transform: translateX(-200px) scale(0.75) rotateY(20deg);
+                opacity: 0.6;
+            }
+            
+            .vdc-card[data-position="1"] {
+                z-index: 4;
+                transform: translateX(200px) scale(0.75) rotateY(-20deg);
+                opacity: 0.6;
+            }
+            
+            .vdc-card[data-position="-2"],
+            .vdc-card[data-position="2"] {
+                opacity: 0;
+                pointer-events: none;
+                transform: scale(0.5);
+            }
+            
+            .vdc-arrow {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .vdc-arrow-left {
+                left: 5%;
+            }
+            
+            .vdc-arrow-right {
+                right: 5%;
+            }
+            
+            .vdc-arrow::before {
+                width: 12px;
+                height: 12px;
+                border-width: 2px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .vdc-title {
+                font-size: 1.8rem;
+            }
+            
+            .vdc-carousel-wrapper {
+                height: 300px;
+            }
+            
+            .vdc-card {
+                width: 260px;
+                height: 200px;
+            }
+            
+            .vdc-card[data-position="-1"] {
+                transform: translateX(-150px) scale(0.7) rotateY(15deg);
+            }
+            
+            .vdc-card[data-position="1"] {
+                transform: translateX(150px) scale(0.7) rotateY(-15deg);
+            }
+            
+            .vdc-arrow {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .vdc-arrow-left {
+                left: 2%;
+            }
+            
+            .vdc-arrow-right {
+                right: 2%;
+            }
+        }
+
+        /* Fade In Animation */
+        @keyframes vdc-fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .vdc-fade-in {
+            animation: vdc-fadeIn 0.8s ease-out;
+        }
+
+
+
+        /* ISOLATED HERO PARALLAX SECTION STYLES */
+        #tech-hero-parallax-section {
+            position: relative;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Hero Video Container */
+        .tech-hero-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .tech-hero-video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .tech-hero-video-bg.tech-visible {
+            opacity: 0.7;
+        }
+
+        /* Dark Overlay - Initially dark, fades to slight transparency */
+        .tech-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.9) 100%);
+            z-index: 1;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        /* Orange Grid Pattern */
+        .tech-hero-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, rgba(255, 140, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255, 140, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: tech-grid-move 20s linear infinite;
+        }
+
+        @keyframes tech-grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Hero Content */
+        .tech-hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            width: 90%;
+            max-width: 900px;
+            opacity: 0;
+            animation: tech-fade-in-up 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes tech-fade-in-up {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .tech-hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255, 140, 0, 0.15);
+            border: 1px solid rgba(255, 140, 0, 0.5);
+            border-radius: 50px;
+            color: #ff8c00;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            -webkit-backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            animation: tech-glow-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes tech-glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 140, 0, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 140, 0, 0.6); }
+        }
+
+        .tech-hero-title {
+            font-size: 6rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+            letter-spacing: 4px;
+            line-height: 1.1;
+        }
+
+        .tech-hero-tagline {
+            font-size: 1.5rem;
+            color: #ff8c00;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .tech-hero-college {
+            margin-bottom: 20px;
+        }
+
+        .tech-hero-college p {
+            font-size: 1.2rem;
+            color: #ccc;
+            font-weight: 400;
+        }
+
+        .tech-hero-duration {
+            margin-bottom: 40px;
+        }
+
+        .tech-duration-badge {
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(255, 140, 0, 0.1);
+            border: 2px solid #ff8c00;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .tech-btn-primary {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #ff8c00 0%, #ff6600 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 40px rgba(255, 140, 0, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .tech-btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.6);
+            background: linear-gradient(135deg, #ff9d1a 0%, #ff7700 100%);
+        }
+
+        /* Scroll Indicator */
+        .tech-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 140, 0, 0.5);
+            border-radius: 25px;
+            cursor: pointer;
+            animation: tech-scroll-bounce 2s infinite;
+        }
+
+        .tech-scroll-indicator span {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #ff8c00;
+            border-radius: 50%;
+            animation: tech-scroll-dot 2s infinite;
+        }
+
+        @keyframes tech-scroll-bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes tech-scroll-dot {
+            0%, 100% { opacity: 0; top: 10px; }
+            50% { opacity: 1; top: 25px; }
+        }
+
+        /* Images Section */
+        .tech-images-section {
+            position: relative;
+            background: #0a0a0a;
+            padding: 100px 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1.2s ease-out;
+        }
+        
+        .tech-images-section.tech-slide-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tech-images-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 140, 0, 0.02) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .tech-images-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .tech-section-title.tech-animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tech-section-label {
+            color: #ff8c00;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tech-section-heading {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 140, 0, 0.2);
+        }
+
+        .tech-section-subheading {
+            color: #aaa;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Image Cards Grid - Horizontal Scrolling Carousel */
+        .tech-images-grid-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .tech-images-grid {
+            display: flex;
+            gap: 30px;
+            animation: tech-auto-scroll 40s linear infinite;
+            width: max-content;
+        }
+
+        .tech-images-grid:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes tech-auto-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .tech-image-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 140, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
+            width: 280px;
+        }
+
+        .tech-image-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 140, 0, 0.6);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.3);
+        }
+
+        .tech-image-wrapper {
+            position: relative;
+            padding-top: 100%;
+            overflow: hidden;
+        }
+
+        .tech-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .tech-image-card:hover .tech-image-wrapper img {
+            transform: scale(1.15);
+        }
+
+        .tech-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+
+        .tech-image-card:hover .tech-image-overlay {
+            transform: translateY(0);
+        }
+
+        .tech-image-name {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .tech-image-role {
+            color: #ff8c00;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tech-hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .tech-hero-tagline {
+                font-size: 1.2rem;
+            }
+            
+            .tech-section-heading {
+                font-size: 2.5rem;
+            }
+            
+            .tech-image-card {
+                width: 220px;
+            }
+            
+            .tech-images-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tech-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .tech-hero-tagline {
+                font-size: 1rem;
+            }
+            
+            .tech-btn-primary {
+                padding: 15px 35px;
+                font-size: 1rem;
+            }
+            
+            .tech-image-card {
+                width: 200px;
+            }
+            
+            .tech-images-grid {
+                gap: 15px;
+            }
+        }
+
+         /* ISOLATED STYLES FOR VISUAL DIARY CAROUSEL */
+        #visual-diary-carousel-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            padding: 100px 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Animated Background Effects */
+        #visual-diary-carousel-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 140, 0, 0.1) 0%, transparent 70%);
+            animation: vdc-rotate 20s linear infinite;
+        }
+
+        @keyframes vdc-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Grid Pattern */
+        #visual-diary-carousel-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, rgba(255, 140, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(rgba(255, 140, 0, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .vdc-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .vdc-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .vdc-label {
+            color: #ff8c00;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .vdc-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(255, 140, 0, 0.4);
+        }
+
+        .vdc-subtitle {
+            color: #aaa;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Navigation Tabs */
+        .vdc-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .vdc-nav-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .vdc-nav-btn:hover {
+            background: rgba(255, 140, 0, 0.1);
+            border-color: rgba(255, 140, 0, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.2);
+        }
+
+        .vdc-nav-btn.active {
+            background: rgba(255, 140, 0, 0.2);
+            border-color: #ff8c00;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.4);
+        }
+
+        .vdc-nav-btn.view-more {
+            background: rgba(255, 140, 0, 0.15);
+            border-color: #ff8c00;
+        }
+
+        /* Carousel Container */
+        .vdc-carousel-wrapper {
+            position: relative;
+            height: 500px;
+            perspective: 2000px;
+            margin-bottom: 50px;
+        }
+
+        .vdc-carousel-track {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Image Cards */
+        .vdc-card {
+            position: absolute;
+            width: 450px;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid rgba(255, 140, 0, 0.2);
+        }
+
+        .vdc-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .vdc-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Card Positions - 3D Stack Effect */
+        .vdc-card[data-position="0"] {
+            z-index: 5;
+            transform: translateX(0) scale(1.1) rotateY(0deg);
+            opacity: 1;
+            filter: brightness(1.2);
+            box-shadow: 0 30px 80px rgba(255, 140, 0, 0.4);
+            border-color: #ff8c00;
+        }
+
+        .vdc-card[data-position="-1"] {
+            z-index: 4;
+            transform: translateX(-350px) scale(0.9) rotateY(25deg);
+            opacity: 0.7;
+            filter: brightness(0.7);
+        }
+
+        .vdc-card[data-position="-2"] {
+            z-index: 3;
+            transform: translateX(-600px) scale(0.75) rotateY(35deg);
+            opacity: 0.5;
+            filter: brightness(0.5);
+        }
+
+        .vdc-card[data-position="1"] {
+            z-index: 4;
+            transform: translateX(350px) scale(0.9) rotateY(-25deg);
+            opacity: 0.7;
+            filter: brightness(0.7);
+        }
+
+        .vdc-card[data-position="2"] {
+            z-index: 3;
+            transform: translateX(600px) scale(0.75) rotateY(-35deg);
+            opacity: 0.5;
+            filter: brightness(0.5);
+        }
+
+        .vdc-card[data-position="hidden"] {
+            z-index: 1;
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Navigation Arrows */
+        .vdc-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 140, 0, 0.2);
+            border: 2px solid rgba(255, 140, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .vdc-arrow:hover {
+            background: rgba(255, 140, 0, 0.4);
+            border-color: #ff8c00;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .vdc-arrow-left {
+            left: 10%;
+        }
+
+        .vdc-arrow-right {
+            right: 10%;
+        }
+
+        .vdc-arrow::before {
+            content: '';
+            width: 15px;
+            height: 15px;
+            border-top: 3px solid #ff8c00;
+            border-right: 3px solid #ff8c00;
+        }
+
+        .vdc-arrow-left::before {
+            transform: rotate(-135deg);
+            margin-left: 5px;
+        }
+
+        .vdc-arrow-right::before {
+            transform: rotate(45deg);
+            margin-right: 5px;
+        }
+
+        /* Indicators */
+        .vdc-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .vdc-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 140, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .vdc-indicator.active {
+            background: #ff8c00;
+            box-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
+            transform: scale(1.3);
+        }
+
+        .vdc-indicator:hover {
+            background: rgba(255, 140, 0, 0.6);
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .vdc-card {
+                width: 350px;
+                height: 280px;
+            }
+            .vdc-card[data-position="-1"],
+            .vdc-card[data-position="1"] {
+                transform: translateX(-250px) scale(0.85) rotateY(20deg);
+            }
+            .vdc-card[data-position="1"] {
+                transform: translateX(250px) scale(0.85) rotateY(-20deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            #visual-diary-carousel-section {
+                padding: 60px 0;
+            }
+            
+            .vdc-title {
+                font-size: 2rem;
+            }
+            
+            .vdc-subtitle {
+                font-size: 0.9rem;
+                padding: 0 20px;
+            }
+            
+            .vdc-nav {
+                padding: 0 10px;
+                gap: 8px;
+            }
+            
+            .vdc-nav-btn {
+                padding: 8px 18px;
+                font-size: 0.8rem;
+            }
+            
+            .vdc-carousel-wrapper {
+                height: 350px;
+                overflow: hidden;
+            }
+            
+            .vdc-card {
+                width: 300px;
+                height: 240px;
+            }
+            
+            /* Mobile: Show side cards with proper 3D effect */
+            .vdc-card[data-position="0"] {
+                z-index: 5;
+                transform: translateX(0) scale(1) rotateY(0deg);
+            }
+            
+            .vdc-card[data-position="-1"] {
+                z-index: 4;
+                transform: translateX(-200px) scale(0.75) rotateY(20deg);
+                opacity: 0.6;
+            }
+            
+            .vdc-card[data-position="1"] {
+                z-index: 4;
+                transform: translateX(200px) scale(0.75) rotateY(-20deg);
+                opacity: 0.6;
+            }
+            
+            .vdc-card[data-position="-2"],
+            .vdc-card[data-position="2"] {
+                opacity: 0;
+                pointer-events: none;
+                transform: scale(0.5);
+            }
+            
+            .vdc-arrow {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .vdc-arrow-left {
+                left: 5%;
+            }
+            
+            .vdc-arrow-right {
+                right: 5%;
+            }
+            
+            .vdc-arrow::before {
+                width: 12px;
+                height: 12px;
+                border-width: 2px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .vdc-title {
+                font-size: 1.8rem;
+            }
+            
+            .vdc-carousel-wrapper {
+                height: 300px;
+            }
+            
+            .vdc-card {
+                width: 260px;
+                height: 200px;
+            }
+            
+            .vdc-card[data-position="-1"] {
+                transform: translateX(-150px) scale(0.7) rotateY(15deg);
+            }
+            
+            .vdc-card[data-position="1"] {
+                transform: translateX(150px) scale(0.7) rotateY(-15deg);
+            }
+            
+            .vdc-arrow {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .vdc-arrow-left {
+                left: 2%;
+            }
+            
+            .vdc-arrow-right {
+                right: 2%;
+            }
+        }
+
+        /* Fade In Animation */
+        @keyframes vdc-fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .vdc-fade-in {
+            animation: vdc-fadeIn 0.8s ease-out;
+        }
+
+
+         /* ISOLATED TEAM MEMBERS SECTION STYLES */
+        #team-members-auto-section {
+            position: relative;
+            background: #0a0a0a;
+            padding: 100px 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Subtle Background Effect */
+        #team-members-auto-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 140, 0, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .team-auto-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Header */
+        .team-auto-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .team-auto-label {
+            color: #ff8c00;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .team-auto-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 140, 0, 0.2);
+        }
+
+        .team-auto-subtitle {
+            color: #aaa;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Carousel Wrapper */
+        .team-auto-carousel-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Auto-Sliding Track */
+        .team-auto-track {
+            display: flex;
+            gap: 30px;
+            animation: team-slide-right 50s linear infinite;
+            width: max-content;
+        }
+
+        .team-auto-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes team-slide-right {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Team Member Card */
+        .team-member-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+            border-radius: 20px;
+            padding: 30px 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+            width: 220px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(255, 140, 0, 0.4);
+        }
+
+        /* Circle Image */
+        .team-member-image-wrapper {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 140, 0, 0.3);
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .team-member-card:hover .team-member-image-wrapper {
+            border-color: #ff8c00;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        .team-member-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .team-member-card:hover .team-member-image-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* Orange Circle Glow */
+        .team-member-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff8c00, #ff6600);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+
+        .team-member-card:hover .team-member-image-wrapper::before {
+            opacity: 0.3;
+        }
+
+        /* Member Info */
+        .team-member-info {
+            text-align: center;
+        }
+
+        .team-member-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .team-member-card:hover .team-member-name {
+            color: #ff8c00;
+        }
+
+        .team-member-role {
+            font-size: 0.9rem;
+            color: #aaa;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .team-member-department {
+            font-size: 0.85rem;
+            color: #ff8c00;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .team-auto-title {
+                font-size: 2.5rem;
+            }
+
+            .team-member-card {
+                width: 180px;
+                padding: 25px 15px;
+            }
+
+            .team-member-image-wrapper {
+                width: 110px;
+                height: 110px;
+            }
+
+            .team-auto-track {
+                gap: 20px;
+                animation: team-slide-right 40s linear infinite;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .team-auto-title {
+                font-size: 2rem;
+            }
+
+            .team-member-card {
+                width: 160px;
+                padding: 20px 10px;
+            }
+
+            .team-member-image-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+
+            .team-member-name {
+                font-size: 1rem;
+            }
+
+            .team-member-role {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Fade In Animation */
+        @keyframes team-fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .team-fade-in {
+            animation: team-fade-in 0.8s ease-out;
+        }
+
+
+
+
+
+         /* Card Section Styles - Isolated with specific IDs */
+        #hero-cards-section {
+            display: flex;
+            flex-direction: column;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, #19191a 0%, #0f0f10 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            position: relative;
+        }
+
+        #hero-cards-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 102, 0, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        #hero-cards-container {
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            justify-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-card-item {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-card-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-card-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-card-item:hover .hero-card-bg-image {
+            transform: scale(1.1);
+        }
+
+        .hero-card-content-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, transparent 100%);
+            padding: 40px 30px 30px;
+            transform: translateY(calc(100% - 110px));
+            transition: transform 0.4s ease;
+        }
+
+        .hero-card-item:hover .hero-card-content-overlay {
+            transform: translateY(0);
+        }
+
+        .hero-card-heading {
+            margin: 0 0 12px 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-card-text {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+        }
+
+        .hero-card-item:hover .hero-card-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-card-cta-btn {
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #ff6600, #ff9944);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+
+        .hero-card-item:hover .hero-card-cta-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-card-cta-btn:hover {
+            box-shadow: 0 6px 25px rgba(255, 102, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            #hero-cards-section {
+                padding: 40px 15px;
+            }
+
+            #hero-cards-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                max-width: 100%;
+                padding: 0 5px;
+            }
+
+            .hero-card-item {
+                max-width: 100%;
+                height: 350px;
+                border-radius: 16px;
+            }
+
+            .hero-card-content-overlay {
+                padding: 30px 25px 25px;
+                transform: translateY(calc(100% - 90px));
+            }
+
+            .hero-card-heading {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            .hero-card-text {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            .hero-card-cta-btn {
+                padding: 10px 24px;
+                font-size: 14px;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #hero-cards-section {
+                padding: 30px 10px;
+            }
+
+            .hero-card-item {
+                height: 320px;
+            }
+
+            .hero-card-heading {
+                font-size: 22px;
+            }
+
+            .hero-card-text {
+                font-size: 13px;
+            }
+        }
+
+        /* Form Message Styles */
+        .form-message-hidden {
+            display: none;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+
+
+
+
+
+
+        /* ===== MODERN 3-DAY TIMELINE SECTION ===== */
+        .event-timeline-wrapper {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .event-timeline-wrapper * {
+            box-sizing: border-box;
+        }
+
+        .event-timeline-container {
+            background: linear-gradient(180deg, #000000 0%, #0a0a14 50%, #000000 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            padding: 80px 20px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Grid Background */
+        .event-timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(255, 102, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255, 102, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* Glowing Orbs Background */
+        .event-timeline-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 102, 0, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 153, 68, 0.06) 0%, transparent 50%);
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+        }
+
+        /* Section Header */
+        .event-timeline-header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .event-timeline-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, #ff6600 50%, #ff9944 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .event-timeline-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff6600, transparent);
+            border-radius: 2px;
+        }
+
+        .event-timeline-subtitle {
+            color: #aaaaaa;
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            margin-top: 20px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* Timeline Content Container */
+        .event-timeline-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            padding: 40px 15px;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        /* Central Connecting Line (Desktop Only) */
+        .event-timeline-content::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                #ff6600 15%, 
+                #ff9944 50%, 
+                #ff6600 85%, 
+                transparent 100%);
+            transform: translateX(-50%);
+            display: none;
+        }
+
+        /* Timeline Item */
+        .event-timeline-item {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: timelineFadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes timelineFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .event-timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .event-timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .event-timeline-item:nth-child(3) { animation-delay: 0.6s; }
+
+        /* Timeline Dot */
+        .event-timeline-dot {
+            display: none;
+        }
+
+        /* Timeline Card */
+        .event-timeline-card {
+            background: linear-gradient(145deg, rgba(18, 18, 30, 0.98), rgba(28, 28, 42, 0.98));
+            border: 2px solid rgba(255, 102, 0, 0.35);
+            border-radius: 20px;
+            padding: 40px 35px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7),
+                        0 0 0 1px rgba(255, 102, 0, 0.15) inset,
+                        0 5px 20px rgba(255, 102, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+        }
+
+        /* Card Hover Glow Effect */
+        .event-timeline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 102, 0, 0.08), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .event-timeline-card:hover::before {
+            left: 100%;
+        }
+
+        .event-timeline-card:hover {
+            border-color: #ff8833;
+            box-shadow: 0 25px 70px rgba(255, 102, 0, 0.35),
+                        0 0 0 1px rgba(255, 102, 0, 0.5) inset,
+                        0 10px 30px rgba(255, 102, 0, 0.2);
+            transform: translateY(-12px) scale(1.02);
+        }
+
+        /* Day Badge */
+        .event-timeline-day-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6600, #ffaa44);
+            color: #000000;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.45),
+                        0 2px 8px rgba(255, 153, 0, 0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Card Title */
+        .event-timeline-card-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: #ff7722;
+            margin: 0 0 12px 0;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            text-shadow: 0 2px 15px rgba(255, 102, 0, 0.3);
+        }
+
+        /* Card Subtitle */
+        .event-timeline-card-subtitle {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: #ffffff;
+            margin: 0 0 25px 0;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Event List */
+        .event-timeline-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px 20px;
+        }
+
+        .event-timeline-list-item {
+            color: #d5d5d5;
+            font-size: 0.98rem;
+            padding: 12px 0 12px 30px;
+            position: relative;
+            line-height: 1.75;
+            transition: all 0.3s ease;
+        }
+
+        .event-timeline-list-item:hover {
+            color: #ffffff;
+            padding-left: 32px;
+        }
+
+        .event-timeline-list-item::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #ff6600;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .event-timeline-list-item:hover::before {
+            transform: translateX(4px);
+        }
+
+        /* Tablet and Desktop Layout */
+        @media (min-width: 768px) {
+            .event-timeline-content::before {
+                display: block;
+            }
+
+            .event-timeline-content {
+                gap: 0;
+                padding-bottom: 60px;
+            }
+
+            .event-timeline-item {
+                max-width: 450px;
+                width: calc(50% - 40px);
+            }
+
+            /* Left Side Items (Odd - Day 1, Day 3) */
+            .event-timeline-item:nth-child(odd) {
+                float: left;
+                clear: left;
+                text-align: right;
+                margin-bottom: 80px;
+            }
+
+            /* Right Side Items (Even - Day 2) */
+            .event-timeline-item:nth-child(even) {
+                float: right;
+                clear: right;
+                text-align: left;
+                margin-top: 120px;
+                margin-bottom: 80px;
+            }
+
+            /* Timeline Dot Positioning */
+            .event-timeline-dot {
+                width: 24px;
+                height: 24px;
+                top: 60px;
+                display: block;
+            }
+
+            .event-timeline-item:nth-child(odd) .event-timeline-dot {
+                right: -40px;
+                left: auto;
+                transform: translateX(50%);
+            }
+
+            .event-timeline-item:nth-child(even) .event-timeline-dot {
+                left: -40px;
+                right: auto;
+                transform: translateX(-50%);
+            }
+
+            /* Clear floats after timeline items */
+            .event-timeline-content::after {
+                content: '';
+                display: table;
+                clear: both;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .event-timeline-item {
+                max-width: 520px;
+            }
+
+            .event-timeline-card {
+                padding: 40px 38px;
+            }
+
+            .event-timeline-dot {
+                width: 28px;
+                height: 28px;
+            }
+
+            .event-timeline-item:nth-child(odd) .event-timeline-dot {
+                right: -42px;
+            }
+
+            .event-timeline-item:nth-child(even) .event-timeline-dot {
+                left: -42px;
+            }
+        }
+
+        /* Remove spiral elements if they exist */
+        .spiral-particles,
+        .spiral-path {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+   
+<!-- ISOLATED HERO PARALLAX SECTION -->
+<section id="tech-hero-parallax-section">
+    
+    <!-- Hero Video Section -->
+    <div class="tech-hero-video-wrapper" id="techHeroWrapper">
+        <!-- Replace with your video URL -->
+        <video class="tech-hero-video-bg" id="techHeroVideo" autoplay muted loop playsinline>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+        </video>
+        
+        <div class="tech-hero-overlay"></div>
+        
+        <div class="tech-hero-content">
+            <div class="tech-hero-badge">3rd Edition</div>
+            <h1 class="tech-hero-title">TechVaaganza</h1>
+            <p class="tech-hero-tagline">An AWS-Based Technical Event</p>
+            <div class="tech-hero-college">
+                <p>Vaagdevi College of Engineering</p>
+            </div>
+            <div class="tech-hero-duration">
+                <span class="tech-duration-badge">3 Days</span>
+            </div>
+            <a href="#register" class="tech-btn-primary">Register Now</a>
+        </div>
+        
+        <div class="tech-scroll-indicator">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Images Section: Guests & Faculty -->
+    <div class="tech-images-section" id="techImagesSection">
+        <div class="container tech-images-container">
+            
+            <div class="tech-section-title" id="techSectionTitle">
+                <span class="tech-section-label">Meet The Team</span>
+                <h2 class="tech-section-heading">Guests & Faculty</h2>
+                <p class="tech-section-subheading">
+                    Industry experts and academic leaders guiding our journey
+                </p>
+            </div>
+
+            <div class="tech-images-grid-wrapper">
+                <div class="tech-images-grid" id="techImagesGrid">
+                    
+                    <!-- Guest/Faculty Card 1 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600" alt="Guest 1">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Dr. Rajesh Kumar</div>
+                            <div class="tech-image-role">Chief Guest</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 2 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600" alt="Guest 2">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Prof. Priya Sharma</div>
+                            <div class="tech-image-role">AWS Specialist</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 3 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="Guest 3">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Mr. Arjun Reddy</div>
+                            <div class="tech-image-role">Tech Lead</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 4 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600" alt="Guest 4">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Dr. Sneha Patel</div>
+                            <div class="tech-image-role">HOD - CSE</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 5 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Guest 5">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Mr. Vikram Singh</div>
+                            <div class="tech-image-role">Cloud Architect</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 6 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600" alt="Guest 6">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Ms. Ananya Desai</div>
+                            <div class="tech-image-role">Industry Expert</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 7 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Guest 7">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Dr. Karthik Menon</div>
+                            <div class="tech-image-role">Dean - Engineering</div>
+                        </div>
+                    </div>
+
+                    <!-- Guest/Faculty Card 8 -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt="Guest 8">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Ms. Divya Rao</div>
+                            <div class="tech-image-role">AI Researcher</div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate cards for seamless loop -->
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600" alt="Guest 1">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Dr. Rajesh Kumar</div>
+                            <div class="tech-image-role">Chief Guest</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600" alt="Guest 2">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Prof. Priya Sharma</div>
+                            <div class="tech-image-role">AWS Specialist</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="Guest 3">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Mr. Arjun Reddy</div>
+                            <div class="tech-image-role">Tech Lead</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600" alt="Guest 4">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Dr. Sneha Patel</div>
+                            <div class="tech-image-role">HOD - CSE</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Guest 5">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Mr. Vikram Singh</div>
+                            <div class="tech-image-role">Cloud Architect</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600" alt="Guest 6">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Ms. Ananya Desai</div>
+                            <div class="tech-image-role">Industry Expert</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Guest 7">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Dr. Karthik Menon</div>
+                            <div class="tech-image-role">Dean - Engineering</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-image-card">
+                        <div class="tech-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt="Guest 8">
+                        </div>
+                        <div class="tech-image-overlay">
+                            <div class="tech-image-name">Ms. Divya Rao</div>
+                            <div class="tech-image-role">AI Researcher</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+<!--aboutus-->
+
+<section id="visual-diary-carousel-section">
+    <div class="container vdc-container">
+        
+        <!-- Header -->
+        <div class="vdc-header vdc-fade-in">
+            <span class="vdc-label">Gallery</span>
+            <h2 class="vdc-title">TechVaaganza Through the Years</h2>
+            <p class="vdc-subtitle">
+                A glimpse into the innovation, energy, and moments from our previous TechVaaganza editions.
+            </p>
+        </div>
+
+        <!-- Carousel -->
+        <div class="vdc-carousel-wrapper">
+            <div class="vdc-carousel-track" id="vdcCarouselTrack">
+                <!-- Card 1 -->
+                <div class="vdc-card" data-position="0">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200" alt="Mountain Lake">
+                </div>
+                <!-- Card 2 -->
+                <div class="vdc-card" data-position="1">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200" alt="Beach Sunset">
+                </div>
+                <!-- Card 3 -->
+                <div class="vdc-card" data-position="-1">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200" alt="Nature Path">
+                </div>
+                <!-- Card 4 -->
+                <div class="vdc-card" data-position="2">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200" alt="Technology">
+                </div>
+                <!-- Card 5 -->
+                <div class="vdc-card" data-position="-2">
+                    <img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?w=1200" alt="Music Concert">
+                </div>
+                <!-- Card 6 -->
+                <div class="vdc-card" data-position="hidden">
+                    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200" alt="Tropical Beach">
+                </div>
+                <!-- Card 7 -->
+                <div class="vdc-card" data-position="hidden">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200" alt="Mountain Peak">
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <div class="vdc-arrow vdc-arrow-left" id="vdcArrowLeft"></div>
+            <div class="vdc-arrow vdc-arrow-right" id="vdcArrowRight"></div>
+        </div>
+
+        <!-- Indicators -->
+        <div class="vdc-indicators" id="vdcIndicators">
+            <div class="vdc-indicator active"></div>
+            <div class="vdc-indicator"></div>
+            <div class="vdc-indicator"></div>
+            <div class="vdc-indicator"></div>
+            <div class="vdc-indicator"></div>
+            <div class="vdc-indicator"></div>
+            <div class="vdc-indicator"></div>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About TechVaaganza</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">🚀</div>
+                    <h3>What is TechVaganza?</h3>
+                    <p>TechVaganza is an intensive 3-day technical event focused on Amazon Web Services (AWS) and cloud
+                        computing technologies. Designed for students passionate about learning cutting-edge cloud
+                        technologies and DevOps practices.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2024</div>
+                        <div class="stat-label">Started</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3rd</div>
+                        <div class="stat-label">Edition</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Annual</div>
+                        <div class="stat-number">Flagship</div>
+                        <div class="stat-number">Event</div>
+                    </div>
+                </div>
+                <div class="about-description">
+                    <h3>Our Mission</h3>
+                    <p>TechVaganza is conducted every year with a singular focus: to provide students with hands-on
+                        experience in AWS cloud computing, industry-standard DevOps practices, and real-world cloud
+                        architecture. This is a learning-first event where students can expand their technical knowledge
+                        and stay ahead in the ever-evolving tech landscape.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Highlights Section -->
+    <section class="highlights" id="highlights">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Event Highlights</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">What makes TechVaaganza unique</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">☁️</div>
+                    <h3>AWS Workshops</h3>
+                    <p>Hands-on workshops covering core AWS services including EC2, S3, Lambda, RDS, and more. Learn by
+                        building real projects.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">⚙️</div>
+                    <h3>Cloud & DevOps</h3>
+                    <p>Deep dive into cloud architecture, CI/CD pipelines, infrastructure as code, containerization, and
+                        DevOps best practices.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">💻</div>
+                    <h3>Hands-on Learning</h3>
+                    <p>Practical, project-based learning approach. Build and deploy applications on AWS infrastructure
+                        during the event.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🎤</div>
+                    <h3>Expert Talks</h3>
+                    <p>Industry professionals and AWS certified experts share insights, career guidance, and real-world
+                        use cases.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">📚</div>
+                    <h3>Learning Focused</h3>
+                    <p>This is a learning-first event. No prizes or certificates—just pure knowledge and skill
+                        development in AWS technologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section >
+       <div class="event-timeline-wrapper">
+        <div class="event-timeline-container">
+            <!-- Animated particles -->
+            <div class="spiral-particles" id="particles"></div>
+
+            <!-- Spiral path SVG -->
+            <svg class="spiral-path" viewBox="0 0 800 1400" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <linearGradient id="spiralGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ff6600" stop-opacity="0.8" />
+                        <stop offset="50%" stop-color="#ff9944" stop-opacity="0.6" />
+                        <stop offset="100%" stop-color="#ff6600" stop-opacity="0.8" />
+                    </linearGradient>
+                </defs>
+                <path class="spiral-line" d="M 400 100 Q 450 300 400 500 Q 350 700 400 900 Q 450 1100 400 1300" />
+            </svg>
+
+            <div class="event-timeline-header">
+                <h1 class="event-timeline-title">3-Day Event Timeline</h1>
+                <p class="event-timeline-subtitle">Your journey through AWS and cloud computing</p>
+            </div>
+
+            <div class="event-timeline-content">
+                <!-- Day 1 -->
+                <div class="event-timeline-item">
+                    <div class="event-timeline-dot"></div>
+                    <div class="event-timeline-card">
+                        <span class="event-timeline-day-badge">Day 1</span>
+                        <h2 class="event-timeline-card-title">Foundation</h2>
+                        <h3 class="event-timeline-card-subtitle">Introduction to AWS & Cloud Fundamentals</h3>
+                        <ul class="event-timeline-list">
+                            <li class="event-timeline-list-item">Welcome & event orientation</li>
+                            <li class="event-timeline-list-item">Introduction to cloud computing concepts</li>
+                            <li class="event-timeline-list-item">AWS account setup and navigation</li>
+                            <li class="event-timeline-list-item">Hands-on: EC2 instances and S3 storage</li>
+                            <li class="event-timeline-list-item">Understanding AWS global infrastructure</li>
+                            <li class="event-timeline-list-item">IAM: Users, roles, and permissions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="event-timeline-item">
+                    <div class="event-timeline-dot"></div>
+                    <div class="event-timeline-card">
+                        <span class="event-timeline-day-badge">Day 2</span>
+                        <h2 class="event-timeline-card-title">Intermediate</h2>
+                        <h3 class="event-timeline-card-subtitle">Advanced AWS Services & DevOps</h3>
+                        <ul class="event-timeline-list">
+                            <li class="event-timeline-list-item">Database services: RDS and DynamoDB</li>
+                            <li class="event-timeline-list-item">Serverless computing with AWS Lambda</li>
+                            <li class="event-timeline-list-item">API Gateway and microservices architecture</li>
+                            <li class="event-timeline-list-item">Introduction to Docker and containerization</li>
+                            <li class="event-timeline-list-item">CI/CD pipelines with AWS CodePipeline</li>
+                            <li class="event-timeline-list-item">Hands-on project: Deploy a full-stack application</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="event-timeline-item">
+                    <div class="event-timeline-dot"></div>
+                    <div class="event-timeline-card">
+                        <span class="event-timeline-day-badge">Day 3</span>
+                        <h2 class="event-timeline-card-title">Advanced</h2>
+                        <h3 class="event-timeline-card-subtitle">Cloud Architecture & Best Practices</h3>
+                        <ul class="event-timeline-list">
+                            <li class="event-timeline-list-item">AWS networking: VPC, security groups, load balancers</li>
+                            <li class="event-timeline-list-item">Monitoring and logging with CloudWatch</li>
+                            <li class="event-timeline-list-item">Cost optimization strategies</li>
+                            <li class="event-timeline-list-item">Infrastructure as Code with CloudFormation</li>
+                            <li class="event-timeline-list-item">AWS Well-Architected Framework</li>
+                            <li class="event-timeline-list-item">Career guidance and AWS certification pathways</li>
+                            <li class="event-timeline-list-item">Final project presentations and closing ceremony</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration" id="register">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Register Now</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Secure your spot for TechVaaganza 2025</p>
+        </div>
+        <div class="registration-container">
+            <div class="registration-form-container">
+                <form class="registration-form" id="techVaaganzaForm">
+                    <div class="form-group">
+                        <label for="studentName">Full Name *</label>
+                        <input type="text" id="studentName" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentRoll">Roll Number *</label>
+                        <input type="text" id="studentRoll" name="rollNumber" required
+                            placeholder="Enter your roll number">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentBranch">Branch *</label>
+                        <select id="studentBranch" name="branch" required>
+                            <option value="">Select your branch</option>
+                            <option value="CSE">Computer Science Engineering (CSE)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentYear">Year of Study *</label>
+                        <select id="studentYear" name="year" required>
+                            <option value="">Select your year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address *</label>
+                        <input type="email" id="studentEmail" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhone">Phone Number *</label>
+                        <input type="tel" id="studentPhone" name="phone" required placeholder="10-digit mobile number"
+                            pattern="[0-9]{10}">
+                    </div>
+                    
+                    <!-- QR Payment Section -->
+                    <div class="qr-payment-section">
+                        <h4>Payment (₹500)</h4>
+                        
+                        <!-- Mobile: Clickable QR with UPI Deep Link -->
+                        <a href="upi://pay?pa=739654038@ybl&pn=TechVaganza&am=500&cu=INR" class="qr-code-link" id="qrCodeLink">
+                            <img src="qr-code.jpeg" alt="Payment QR Code" class="qr-code-image">
+                        </a>
+                        
+                        <!-- Mobile Payment Button -->
+                        <a href="upi://pay?pa=739654038@ybl&pn=TechVaganza&am=500&cu=INR" class="upi-payment-btn" id="upiPayBtn">
+                            <svg class="upi-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                <line x1="2" y1="10" x2="22" y2="10"/>
+                            </svg>
+                            Pay ₹500 via UPI
+                        </a>
+                        
+                        <!-- Desktop Note -->
+                        <p class="desktop-payment-note" id="desktopNote">
+                            📱 Please use your mobile device to complete the payment
+                        </p>
+                        
+                        <p class="payment-instructions">
+                            <strong>Tap the QR code or button above</strong> to pay via UPI, then <strong>enter the transaction ID</strong> below
+                        </p>
+                    </div>
+                    
+                    <div class="form-group transaction-id-group">
+                        <label for="studentTransaction">Transaction ID *</label>
+                        <input type="text" id="studentTransaction" name="transactionId" required 
+                            placeholder="Enter your transaction ID" minlength="6">
+                    </div>
+                    
+                    <div id="formMessage" class="form-message-hidden"></div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large btn-register" id="submitRegistration">
+                        Submit Registration
+                    </button>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+</section>
+    <!-- Faculty / Dignitaries Section -->
+
+<!-- ISOLATED TEAM MEMBERS SECTION -->
+<section id="team-members-auto-section">
+    <div class="container team-auto-container">
+        
+        <!-- Section Header -->
+        <div class="team-auto-header team-fade-in">
+            <span class="team-auto-label">Our Core Team</span>
+            <h2 class="team-auto-title">Meet The Team</h2>
+            <p class="team-auto-subtitle">
+                Passionate individuals working together to make this event extraordinary
+            </p>
+        </div>
+
+        <!-- Auto-Sliding Carousel -->
+        <div class="team-auto-carousel-wrapper">
+            <div class="team-auto-track">
+                
+                <!-- Team Member 1 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Team Member 1">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Rahul Verma</h3>
+                        <p class="team-member-role">Event Coordinator</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="Team Member 2">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Priya Sharma</h3>
+                        <p class="team-member-role">Technical Lead</p>
+                        <p class="team-member-department">IT Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Team Member 3">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Arjun Reddy</h3>
+                        <p class="team-member-role">Design Head</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" alt="Team Member 4">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Sneha Patel</h3>
+                        <p class="team-member-role">Marketing Lead</p>
+                        <p class="team-member-department">MBA Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" alt="Team Member 5">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Vikram Singh</h3>
+                        <p class="team-member-role">Logistics Manager</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 6 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Team Member 6">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Ananya Desai</h3>
+                        <p class="team-member-role">Content Writer</p>
+                        <p class="team-member-department">ENG Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 7 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="Team Member 7">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Karthik Menon</h3>
+                        <p class="team-member-role">Sponsorship Head</p>
+                        <p class="team-member-department">BBA Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 8 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="Team Member 8">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Divya Rao</h3>
+                        <p class="team-member-role">Social Media Lead</p>
+                        <p class="team-member-department">COMM Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 9 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="Team Member 9">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Aditya Kumar</h3>
+                        <p class="team-member-role">Tech Support</p>
+                        <p class="team-member-department">IT Dept</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 10 -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Team Member 10">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Meera Nair</h3>
+                        <p class="team-member-role">Volunteer Manager</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <!-- DUPLICATE CARDS FOR SEAMLESS LOOP -->
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Team Member 1">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Rahul Verma</h3>
+                        <p class="team-member-role">Event Coordinator</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="Team Member 2">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Priya Sharma</h3>
+                        <p class="team-member-role">Technical Lead</p>
+                        <p class="team-member-department">IT Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Team Member 3">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Arjun Reddy</h3>
+                        <p class="team-member-role">Design Head</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" alt="Team Member 4">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Sneha Patel</h3>
+                        <p class="team-member-role">Marketing Lead</p>
+                        <p class="team-member-department">MBA Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" alt="Team Member 5">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Vikram Singh</h3>
+                        <p class="team-member-role">Logistics Manager</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Team Member 6">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Ananya Desai</h3>
+                        <p class="team-member-role">Content Writer</p>
+                        <p class="team-member-department">ENG Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="Team Member 7">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Karthik Menon</h3>
+                        <p class="team-member-role">Sponsorship Head</p>
+                        <p class="team-member-department">BBA Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="Team Member 8">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Divya Rao</h3>
+                        <p class="team-member-role">Social Media Lead</p>
+                        <p class="team-member-department">COMM Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="Team Member 9">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Aditya Kumar</h3>
+                        <p class="team-member-role">Tech Support</p>
+                        <p class="team-member-department">IT Dept</p>
+                    </div>
+                </div>
+
+                <div class="team-member-card">
+                    <div class="team-member-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Team Member 10">
+                    </div>
+                    <div class="team-member-info">
+                        <h3 class="team-member-name">Meera Nair</h3>
+                        <p class="team-member-role">Volunteer Manager</p>
+                        <p class="team-member-department">CSE Dept</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+ <!-- Hero Cards Section - START -->
+    <section id="hero-cards-section">
+        <div id="hero-cards-container">
+            
+            <!-- Card 1 -->
+            <article class="hero-card-item">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop" alt="Mountain Adventure" class="hero-card-bg-image">
+                <div class="hero-card-content-overlay">
+                    <h3 class="hero-card-heading">Mountain Adventure</h3>
+                    <p class="hero-card-text">
+                        Explore breathtaking mountain peaks and discover the beauty of nature. Perfect for adventurers seeking unforgettable experiences in the great outdoors.
+                    </p>
+                    <button class="hero-card-cta-btn">Explore Now</button>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="hero-card-item">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=800&fit=crop" alt="Beach Paradise" class="hero-card-bg-image">
+                <div class="hero-card-content-overlay">
+                    <h3 class="hero-card-heading">Beach Paradise</h3>
+                    <p class="hero-card-text">
+                        Relax on pristine sandy beaches with crystal-clear waters. Experience the ultimate tropical getaway and create memories that last a lifetime.
+                    </p>
+                    <button class="hero-card-cta-btn">Discover More</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+    <!-- Hero Cards Section - END -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechVaaganza</h3>
+                    <p>An AWS-Based Technical Event</p>
+                    <p class="footer-college">Vaagdevi College of Engineering</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#highlights">Highlights</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#register">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: techvaaganza@vaagdevi.edu.in</p>
+                    <p>Phone: +91 XXX XXX XXXX</p>
+                    <p>Location: Warangal, Telangana</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechVaaganza. All rights reserved.</p>
+                <p>Organized by Vaagdevi College of Engineering</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // ISOLATED JAVASCRIPT FOR TEAM MEMBERS SECTION
+    (function() {
+        'use strict';
+        
+        // Intersection Observer for fade-in animation
+        const teamObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('team-fade-in');
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        // Observe section header
+        const teamHeader = document.querySelector('.team-auto-header');
+        if (teamHeader) {
+            teamObserver.observe(teamHeader);
+        }
+
+    })();
+</script>
+    <script>
+    const techForm = document.getElementById('techVaaganzaForm');
+    const submitBtn = document.getElementById('submitRegistration');
+    const formMessage = document.getElementById('formMessage');
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZlRhjtbHun8NAEFxFFUFp9FH-gsxqjgqZGzzOTZHxoVlx-ShGfVMLNGMJQnL11EJs/exec';
+
+    techForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        formMessage.style.display = 'none';
+        
+        const formData = {
+            name: document.getElementById('studentName').value,
+            rollNumber: document.getElementById('studentRoll').value,
+            branch: document.getElementById('studentBranch').value,
+            year: document.getElementById('studentYear').value,
+            email: document.getElementById('studentEmail').value,
+            phone: document.getElementById('studentPhone').value,
+            transactionId: document.getElementById('studentTransaction').value
+        };
+        
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                redirect: 'follow',
+                body: JSON.stringify(formData)
+            });
+            
+            // Note: With no-cors mode, we can't read the response
+            // Assume success if no error was thrown
+            formMessage.textContent = 'Registration submitted successfully! We will contact you soon.';
+            formMessage.style.backgroundColor = '#d4edda';
+            formMessage.style.color = '#155724';
+            formMessage.style.border = '1px solid #c3e6cb';
+            formMessage.style.display = 'block';
+            techForm.reset();
+            
+        } catch (error) {
+            formMessage.textContent = 'Network error. Please check your connection and try again.';
+            formMessage.style.backgroundColor = '#f8d7da';
+            formMessage.style.color = '#721c24';
+            formMessage.style.border = '1px solid #f5c6cb';
+            formMessage.style.display = 'block';
+            console.error('Error:', error);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Registration';
+            
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 8000);
+        }
+    });
+</script>
+
+<script>
+    // ISOLATED JAVASCRIPT FOR HERO PARALLAX SECTION
+    (function() {
+        'use strict';
+        
+        const techVideo = document.getElementById('techHeroVideo');
+        const techHeroWrapper = document.getElementById('techHeroWrapper');
+        const techHeroOverlay = document.querySelector('.tech-hero-overlay');
+        const techImagesSection = document.getElementById('techImagesSection');
+        const techSectionTitle = document.getElementById('techSectionTitle');
+
+        let videoFullyVisible = false;
+
+        // Handle scroll to reveal video and sections
+        function techHandleScroll() {
+            const scrollY = window.scrollY;
+            const heroHeight = techHeroWrapper.offsetHeight;
+            
+            // Phase 1: Reveal video (0 to 40% of hero height scroll)
+            const revealThreshold = heroHeight * 0.4;
+            if (scrollY < revealThreshold) {
+                const scrollPercent = scrollY / revealThreshold;
+                
+                // Fade out dark overlay to 30% opacity (slight transparency)
+                techHeroOverlay.style.opacity = 1 - (scrollPercent * 0.7);
+                
+                // Fade in video
+                if (scrollPercent > 0.3) {
+                    techVideo.classList.add('tech-visible');
+                }
+                
+                videoFullyVisible = false;
+            } else {
+                // Video is visible with slight transparency
+                techHeroOverlay.style.opacity = 0.3;
+                techVideo.classList.add('tech-visible');
+                videoFullyVisible = true;
+            }
+            
+            // Phase 2: After video is visible, slide in images section
+            if (videoFullyVisible && scrollY > revealThreshold) {
+                techImagesSection.classList.add('tech-slide-in');
+                techSectionTitle.classList.add('tech-animate-in');
+            }
+            
+            // Parallax effect
+            techHeroWrapper.style.transform = `translateY(${scrollY * 0.5}px)`;
+        }
+
+        // Scroll event listener
+        window.addEventListener('scroll', techHandleScroll);
+
+        // Initial load
+        setTimeout(() => {
+            techHandleScroll();
+        }, 500);
+
+        // Smooth scroll for scroll indicator
+        const techScrollIndicator = document.querySelector('.tech-scroll-indicator');
+        if (techScrollIndicator) {
+            techScrollIndicator.addEventListener('click', () => {
+                window.scrollTo({
+                    top: techHeroWrapper.offsetHeight,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+    })();
+
+
+
+
+
+
+     // ISOLATED JAVASCRIPT FOR VISUAL DIARY CAROUSEL
+    (function() {
+        'use strict';
+        
+        let vdcCurrentIndex = 0;
+        const vdcCards = document.querySelectorAll('.vdc-card');
+        const vdcIndicators = document.querySelectorAll('.vdc-indicator');
+        const vdcTotalCards = vdcCards.length;
+
+        function vdcUpdateCarousel() {
+            vdcCards.forEach((card, index) => {
+                const position = index - vdcCurrentIndex;
+                
+                if (position === 0) {
+                    card.setAttribute('data-position', '0');
+                } else if (position === 1) {
+                    card.setAttribute('data-position', '1');
+                } else if (position === 2) {
+                    card.setAttribute('data-position', '2');
+                } else if (position === -1) {
+                    card.setAttribute('data-position', '-1');
+                } else if (position === -2) {
+                    card.setAttribute('data-position', '-2');
+                } else {
+                    card.setAttribute('data-position', 'hidden');
+                }
+            });
+
+            // Update indicators
+            vdcIndicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === vdcCurrentIndex);
+            });
+        }
+
+        function vdcNextSlide() {
+            vdcCurrentIndex = (vdcCurrentIndex + 1) % vdcTotalCards;
+            vdcUpdateCarousel();
+        }
+
+        function vdcPrevSlide() {
+            vdcCurrentIndex = (vdcCurrentIndex - 1 + vdcTotalCards) % vdcTotalCards;
+            vdcUpdateCarousel();
+        }
+
+        // Event Listeners
+        document.getElementById('vdcArrowRight').addEventListener('click', vdcNextSlide);
+        document.getElementById('vdcArrowLeft').addEventListener('click', vdcPrevSlide);
+
+        // Indicator clicks
+        vdcIndicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                vdcCurrentIndex = index;
+                vdcUpdateCarousel();
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') vdcNextSlide();
+            if (e.key === 'ArrowLeft') vdcPrevSlide();
+        });
+
+        // Auto-play (optional)
+        let vdcAutoplay = setInterval(vdcNextSlide, 4000);
+
+        // Pause on hover
+        const carousel = document.querySelector('.vdc-carousel-wrapper');
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(vdcAutoplay);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            vdcAutoplay = setInterval(vdcNextSlide, 4000);
+        });
+
+        // Touch/Swipe support
+        let vdcTouchStartX = 0;
+        let vdcTouchEndX = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            vdcTouchStartX = e.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener('touchend', (e) => {
+            vdcTouchEndX = e.changedTouches[0].screenX;
+            vdcHandleSwipe();
+        });
+
+        function vdcHandleSwipe() {
+            if (vdcTouchEndX < vdcTouchStartX - 50) vdcNextSlide();
+            if (vdcTouchEndX > vdcTouchStartX + 50) vdcPrevSlide();
+        }
+
+        // Initialize
+        vdcUpdateCarousel();
+
+    })();
+</script>
+</body>
+
+
+</html>
